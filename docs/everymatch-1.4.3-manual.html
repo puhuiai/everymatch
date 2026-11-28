@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EveryMatch 1.4.3 独立版 · 功能介绍与使用说明书</title>
+<style>
+:root{--ink:#1b1f24;--mut:#5b6570;--line:#e3e7ec;--accent:#1f6feb;--bg:#fbfcfd;--warn:#fff8e6;--warnline:#f0d38a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;line-height:1.75;font-size:15px}
+.wrap{max-width:900px;margin:0 auto;padding:48px 28px 80px}
+header{border-bottom:3px solid var(--ink);padding-bottom:22px;margin-bottom:34px}
+.kicker{font-size:12px;letter-spacing:.24em;color:var(--mut);text-transform:uppercase;margin-bottom:10px}
+h1{font-size:34px;margin:0 0 4px;letter-spacing:-.5px}
+.sub{font-size:19px;color:var(--mut);margin:0 0 18px;font-weight:600}
+.lead{font-size:16px;background:#fff;border-left:4px solid var(--accent);padding:16px 18px;margin:0 0 20px;border-radius:0 6px 6px 0}
+table.meta{width:100%;border-collapse:collapse;font-size:14px}
+table.meta td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.meta td:first-child{width:130px;color:var(--mut);white-space:nowrap}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin:0 0 40px}
+nav.toc b{display:block;margin-bottom:8px;font-size:13px;letter-spacing:.1em;color:var(--mut)}
+nav.toc a{display:block;color:var(--accent);text-decoration:none;padding:3px 0;font-size:14px}
+nav.toc a:hover{text-decoration:underline}
+h2{font-size:22px;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h2:first-of-type{margin-top:0}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px;padding:0}
+li{margin:6px 0}
+table.data{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:#fff}
+table.data th{background:#eef2f7;text-align:left;padding:9px 11px;border:1px solid var(--line);font-weight:600}
+table.data td{padding:9px 11px;border:1px solid var(--line);vertical-align:top}
+table.data tr:nth-child(even) td{background:#fafbfc}
+pre{background:#0f1720;color:#e6edf3;padding:14px 16px;border-radius:7px;overflow:auto;font-size:13px;line-height:1.6;font-family:Consolas,"Courier New",monospace}
+code{font-family:Consolas,"Courier New",monospace;background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:13px}
+pre code{background:none;padding:0;color:inherit}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:6px;padding:12px 14px;margin:14px 0;font-size:14px}
+.q{font-weight:600;margin:18px 0 2px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}nav.toc{page-break-after:always}pre{background:#f4f6f8;color:#111}h2{page-break-after:avoid}}
+</style></head><body><div class="wrap">
+<header>
+<div class="kicker">EVERYMATCH 1.4.3 · STANDALONE · USER GUIDE</div>
+<h1>EveryMatch 1.4.3 独立版</h1>
+<p class="sub">功能介绍与使用说明书</p>
+<div class="lead">EveryMatch 是一个跑在你自己电脑上的多智能体任务总控台。你用一句大白话描述要做的事，它把任务拆成步骤，按能力挑合适的 Agent 和模型去干，干完检查产物，再让另一个 Agent 独立验收，最后给你一份能看懂的结果。</div>
+<table class="meta">
+<tr><td>产品版本</td><td>1.4.3（内置总控 orchestrator 0.4.3）</td></tr>
+<tr><td>构建标识</td><td>B-20261128-audit1</td></tr>
+<tr><td>运行形态</td><td>本机单用户 · 本地网页 · 默认 http://127.0.0.1:8090</td></tr>
+<tr><td>适用范围</td><td>Windows 10/11 + Python 3.10 以上</td></tr>
+<tr><td>本版不含</td><td>普惠 AI 任务包引擎（那是合并版的功能）</td></tr>
+</table></header>
+<nav class="toc"><b>目录</b>
+<a href="#s1">一、一句话认识它</a>
+<a href="#s2">二、核心功能</a>
+<a href="#s3">三、界面导览</a>
+<a href="#s4">四、使用说明书（照做即可）</a>
+<a href="#s5">五、三个实战场景</a>
+<a href="#s6">六、环境要求与数据位置</a>
+<a href="#s7">七、费用、隐私与安全</a>
+<a href="#s8">八、自检：证明这套包是好的</a>
+<a href="#s9">九、常见问题</a>
+<a href="#s10">十、版本与支持</a>
+</nav>
+<h2 id="s1">一、一句话认识它</h2>
+<p>你不需要会写提示词，也不需要记住每个 AI 擅长什么。你说清楚要什么结果，EveryMatch 负责把活分下去、盯住执行、验完再交。</p>
+<table class="data"><thead><tr><th>你平常的做法</th><th>用 EveryMatch 之后</th><th>差别在哪</th></tr></thead><tbody><tr><td>打开好几个 AI 窗口，自己复制粘贴</td><td>一个输入框说一次，总控台自动分工</td><td>不用来回切窗口</td></tr><tr><td>不知道哪个模型干这活最划算</td><td>按能力/成本/速度/质量/隐私自动选</td><td>省钱且不用试错</td></tr><tr><td>AI 说“做完了”，你也不知道真假</td><td>独立 Agent 读产物正文和哈希再判</td><td>完成有凭据</td></tr><tr><td>干到一半断了要重来</td><td>步骤落盘，可恢复、可复跑</td><td>不白花钱</td></tr></tbody></table>
+<div class="note">记住一句话：EveryMatch 不生产内容，它是指挥部；真正干活的是你本机已经装好、登录好的那些 Agent（Hermes、Codex、Claude Code、OpenClaw、本地 Ollama 等）。</div>
+<h2 id="s2">二、核心功能</h2>
+<ol><li>一句话变分工方案：自动把任务拆成步骤，每步指定谁干、用什么模型、产出什么文件。</li><li>按能力选人：模型库里 466 条模型记录、383 条技能记录、6 个出厂智能体，按能力标签和实测数据匹配。</li><li>五种优化目标：均衡 / 成本最低 / 速度最快 / 效果优先 / 隐私优先，随时切换。</li><li>真实执行，不伪造：调用本机 Agent 的命令行或本地模型，失败就报失败，不会把“选了模型”说成“跑成功了”。</li><li>独立验收：高风险步骤（写代码、上传、删除、发布、支付）必须由另一个 Agent 读产物正文与哈希来判，占位空文件过不了。</li><li>失败停机 + 断点恢复：某步失败不再往下烧钱；已完成的步骤可以复用，重跑不必从头再来。</li><li>多智能体交接：一个任务里可以让 Codex 实现、Claude 审查，交接内容自动落成文件。</li><li>全程留痕：每次对话、计划、步骤、模型、产物路径、错误、费用都写进本机数据库，随时回看。</li></ol>
+<h2 id="s3">三、界面导览</h2>
+<p>打开 http://127.0.0.1:8090/orchestrator 就是总控台，经典三栏布局：</p>
+<table class="data"><thead><tr><th>区域</th><th>里面有什么</th><th>你能做什么</th></tr></thead><tbody><tr><td>左栏 · 智能体</td><td>每个 Agent 的状态、擅长能力、当前优先模型</td><td>添加新智能体、改模型、看在线状态</td></tr><tr><td>中栏 · 对话任务</td><td>任务输入框、附件、@ 智能体、优化目标、更多选项</td><td>描述任务、发附件、指定谁干、发起执行</td></tr><tr><td>右栏 · 任务记录</td><td>历史任务、搜索结果、复选框</td><td>恢复历史任务的分工与结果、批量删除记录</td></tr></tbody></table>
+<p>左右两栏标题右侧都有“− / ＋ / 收起”：左栏可调 240–420 像素，右栏可调 260–420 像素。收起后保留窄条入口，点箭头恢复。宽度和收起状态记在本机，下次打开还是你调好的样子。</p>
+<p>页面地图：</p>
+<table class="data"><thead><tr><th>地址</th><th>是什么</th></tr></thead><tbody><tr><td>http://127.0.0.1:8090/</td><td>产品首页（介绍 + 入口）</td></tr><tr><td>http://127.0.0.1:8090/orchestrator</td><td>总控台，日常就用这一页</td></tr><tr><td>http://127.0.0.1:8090/help</td><td>这一份功能介绍与使用说明（网页版）</td></tr></tbody></table>
+<p>执行期间底部状态栏每秒刷新“已运行时间”和当前 Agent/步骤，页面本身按 750 毫秒刷新任务状态。</p>
+<h2 id="s4">四、使用说明书（照做即可）</h2>
+<p>第 0 步 · 准备环境（只做一次）</p>
+<pre><code>1) 安装 Python 3.10 或更高版本（安装时勾选 Add Python to PATH）
+2) 在解压出来的目录里打开命令提示符，执行：
+   python -m pip install -r requirements.txt</code></pre>
+<p>第 1 步 · 启动</p>
+<pre><code>双击 start.cmd
+（或在 PowerShell 里执行 .\start.ps1）
+
+看到提示：EveryMatch 1.4.3 standalone -&gt; http://127.0.0.1:8090/orchestrator
+浏览器打开这个地址即可。</code></pre>
+<p>想换端口：先设置环境变量再启动，例如在 PowerShell 里：</p>
+<pre><code>$env:EVERYMATCH_PORT = 8091
+.\start.ps1</code></pre>
+<p>第 2 步 · 完成第一个任务（七步）</p>
+<ol><li>在中栏输入框写清目标，例如：把当前目录的注释补全，再让另一个 Agent 审查一遍。</li><li>点“＋ 文件”加附件（可选）。支持图片、PDF、Office 文档、表格、文本、音视频、压缩包；单个最大 100 MB，一次最多 8 个。</li><li>点“@ 智能体”指定谁来干（可选）。不指定就让总控台自己挑；指定多个时，每个被 @ 的 Agent 至少分到一个专长步骤。</li><li>选优化目标：均衡 / 成本最低 / 速度最快 / 效果优先 / 隐私优先。</li><li>需要就展开“更多选项”，填预算上限、单步时限、工作目录。工作目录留空 = 在隔离目录里跑，不碰你的项目。</li><li>点“发送并执行”（或直接按 Enter）。想看方案再动手，就先在更多选项里关掉“发送后自动执行任务”，方案出来后再点“执行方案”。</li><li>看结果：每步的 Agent、模型、运行状态、产物路径、错误信息，以及最后的独立验收汇总。</li></ol>
+<p>第 3 步 · 添加一个智能体</p>
+<ol><li>左栏点“＋ 添加”。</li><li>填名称、角色说明、能力标签（能力标签决定总控台什么时候会挑它）。</li><li>选适配器：</li><li>选默认模型并保存。配置写进本机数据目录，下次启动还在。</li></ol>
+<table class="data"><thead><tr><th>适配器</th><th>需要什么</th><th>适合干什么</th></tr></thead><tbody><tr><td>人工交接</td><td>什么都不用装</td><td>只生成 HANDOFF.md 交接单，你自己拿着去别处干</td></tr><tr><td>Hermes</td><td>本机已装 Hermes 并配置好模型</td><td>长任务、要联网、要调工具</td></tr><tr><td>Codex</td><td>本机已装 Codex CLI 并登录</td><td>写代码、改仓库、跑命令</td></tr><tr><td>Claude Code</td><td>本机已装 Claude Code 并登录</td><td>代码审查、方案复核</td></tr><tr><td>OpenClaw</td><td>本机已装 OpenClaw 并登录</td><td>多模型调度类任务</td></tr><tr><td>Local Ollama</td><td>本机 Ollama 已运行且已拉过目标模型</td><td>离线、隐私优先、不花钱</td></tr></tbody></table>
+<p>第 4 步 · 切换模型</p>
+<p>左栏每个智能体旁边有模型输入框，输入关键词就能搜模型库，选中即保存为该 Agent 的优先模型。请注意：模型出现在库里，不等于这个 Agent 一定调得动——真正能不能跑，取决于它自己的接口、认证和兼容性。调不动就报错，不会假装成功。</p>
+<p>第 5 步 · 回看与清理历史</p>
+<ul><li>点右栏任意历史任务，可以恢复当时的分工、结果和对话。</li><li>每条任务左侧有复选框，也可以“全选可删除”，选中后点“删除选中”。</li><li>正在跑的任务不能删。删的只是历史记录，任务工作区和 result.md 这些产物仍然留在本机。</li></ul>
+<h2 id="s5">五、三个实战场景</h2>
+<p>场景 1 · 改代码并找人审</p>
+<ul><li>任务：把 D:\proj 里的单元测试补到能跑通，再由另一个 Agent 审查。</li><li>工作目录填 D:\proj，优化目标选“效果优先”。</li><li>总控台会安排 Codex 实现、Claude Code 审查，两步产物分别落盘，最后独立验收给出通过或打回。</li></ul>
+<p>场景 2 · 写一份对外文案</p>
+<ul><li>任务：写一篇 800 字的门店开业推广文案，口语化，附三条朋友圈短句。</li><li>优化目标选“成本最低”，模型挑便宜的；不满意就换模型重跑该步。</li></ul>
+<p>场景 3 · 整理一堆资料</p>
+<ul><li>把 8 个以内的 PDF/Word 一起拖进“＋ 文件”，任务写：把这几份资料整理成一页要点，标注出处页码。</li><li>产物会落在本机 missions 目录，路径在结果里给出。</li></ul>
+<h2 id="s6">六、环境要求与数据位置</h2>
+<table class="data"><thead><tr><th>项目</th><th>要求</th></tr></thead><tbody><tr><td>操作系统</td><td>Windows 10 / 11（其他系统未验证）</td></tr><tr><td>Python</td><td>3.10 及以上，且 python 命令可用</td></tr><tr><td>依赖</td><td>fastapi 0.103.2、uvicorn 0.22.0、requests 2.31 以上（见 requirements.txt）</td></tr><tr><td>磁盘</td><td>约 100 MB（不含任务产物与附件）</td></tr><tr><td>网络</td><td>可选。只有你配置的 Agent 需要联网时才用得到</td></tr></tbody></table>
+<p>数据都在解压目录里，不写系统盘其他位置：</p>
+<table class="data"><thead><tr><th>路径</th><th>放什么</th></tr></thead><tbody><tr><td>data\everymatch.db</td><td>模型库、技能库、智能体配置、价格与实测数据</td></tr><tr><td>data\orchestrator.db</td><td>对话、任务、步骤、事件、执行记录</td></tr><tr><td>data\uploads\</td><td>你上传的附件</td></tr><tr><td>missions\</td><td>每个任务一个隔离工作区，产物（如 result.md）在这里</td></tr></tbody></table>
+<p>备份就一句：把整个解压目录复制走即可。想搬机器，复制目录 + 重装依赖 + 重新登录本机 Agent。</p>
+<h2 id="s7">七、费用、隐私与安全</h2>
+<p>费用</p>
+<ul><li>EveryMatch 自己不收钱，也不代收。花钱的是你配置的 Agent 和云模型（DeepSeek、通义、OpenAI 等），按各自官方价计费。</li><li>预算上限按步骤下发；本地模型（Ollama）不产生费用。</li><li>未知成本不会被当成 0：费用字段拿不到时会显示未知，别当免费。</li></ul>
+<p>隐私</p>
+<ul><li>服务默认只监听 127.0.0.1，同一局域网的其他机器访问不到。</li><li>任务、附件、产物都留在本机；EveryMatch 不会把它们上传到自己的服务器。</li><li>真正联网的是你配置的 Agent，它们各自的隐私条款由各家负责。</li></ul>
+<p>安全</p>
+<ul><li>如果非要给别的机器访问（EVERYMATCH_HOST=0.0.0.0），必须先设置 EVERYMATCH_SESSION_TOKEN，否则程序拒绝启动。</li><li>自定义工作目录默认限制在产品目录内；要操作目录外的路径，需要显式配置允许根。</li><li>密钥来源仅三处：环境变量 DEEPSEEK_API_KEY、data\deepseek_api_key.txt、用户目录 .deepseek\api_key.txt。不会去读别的软件的配置。</li></ul>
+<h2 id="s8">八、自检：证明这套包是好的</h2>
+<p>在解压目录执行：</p>
+<pre><code>python -m unittest discover -s tests -p &quot;test_*.py&quot;</code></pre>
+<p>本版出厂状态：41 条用例全部通过（输出结尾为 OK）。如果失败，先确认依赖装齐、Python 版本对，再联系支持。</p>
+<p>包完整性校验（PowerShell）：</p>
+<pre><code>Get-FileHash .\EveryMatch_1.4.3_独立版.zip -Algorithm SHA256
+# 与随包 SHA256SUMS.txt 里的值逐字符比对</code></pre>
+<h2 id="s9">九、常见问题</h2>
+<p>Q1 双击 start.cmd 一闪而过 / 没反应？</p>
+<p>多半是没装 Python 或没勾 PATH。在命令行里手动执行 python --version，报“不是内部或外部命令”就说明要重装 Python 并勾选 Add Python to PATH。</p>
+<p>Q2 提示端口被占用？</p>
+<p>换个端口：$env:EVERYMATCH_PORT = 8091 再启动。合并版与独立版默认都用 8090，同时开必须给其中一个换端口。</p>
+<p>Q3 左侧 Agent 显示不可用？</p>
+<p>状态是 online 才代表进程活着；installed 只是装了但没连上。先在命令行里手动跑一次对应 Agent，确认登录有效，再回总控台。</p>
+<p>Q4 任务一直转圈？</p>
+<p>看底部状态栏卡在哪一步、哪个 Agent。常见原因是该 Agent 正在等它自己的登录/授权，或者本地模型显存不够（40K 上下文崩了会自动降 16K 重试一次）。</p>
+<p>Q5 验收不通过怎么办？</p>
+<p>结果区会写不通过的原因（产物缺失、正文是占位、哈希对不上等）。改任务描述或换模型重跑那一步即可，已完成的步骤会复用。</p>
+<p>Q6 我的数据在哪？怎么彻底删干净？</p>
+<p>都在解压目录：data\ 与 missions\。彻底清理 = 停掉进程 → 删除整个目录。程序不写注册表、不写系统盘其他位置。</p>
+<p>Q7 能给同事一起用吗？</p>
+<p>本版定位是本机单用户。多个真人同时用需要另做鉴权、配额与并发，不属于这一版承诺。</p>
+<p>Q8 会不会偷偷把我的文件传上去？</p>
+<p>不会。除了你配置的 Agent 自己的调用，EveryMatch 不往外发数据；它默认连局域网都不对其它机器开放。</p>
+<h2 id="s10">十、版本与支持</h2>
+<table class="data"><thead><tr><th>项目</th><th>值</th></tr></thead><tbody><tr><td>产品版本</td><td>1.4.3</td></tr><tr><td>总控内核</td><td>orchestrator 0.4.3</td></tr><tr><td>构建标识</td><td>B-20261128-audit1（接口 /api/stats 可回读）</td></tr><tr><td>出厂用例</td><td>41 / 41 通过</td></tr></tbody></table>
+<p>遇到问题请带上三样东西：版本号（BUILD_ID）、出错那一步的截图或文字、本机 Python 版本。这样才定位得动。</p>
+<footer>EveryMatch 1.4.3 独立版 · 功能介绍与使用说明书 · 普惠AI · 本文件可离线打开，也可直接打印。</footer>
+</div></body></html>
