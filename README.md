@@ -1,17 +1,53 @@
 # EveryMatch · 多智能体任务总控台
 
-一句话说清楚要什么，它把任务拆成步骤，按能力挑本机的 Agent 和模型去干，干完让另一个 Agent 独立验收，最后给你一份能看懂的结果。
+![EveryMatch 社交预览](assets/social-preview.png)
 
-跑在你自己电脑上，默认只监听 `127.0.0.1`。不开源（只发可运行包），数据全部留在本机。
+一句话说清楚要什么，它把任务拆成步骤，按能力挑本机的 Agent 去干，干完再做独立验收。软件免费，跑在你自己的 Windows 电脑上。从 2026-11-30 起，请直接装 Windows 安装包，不必再解压后用 pip 和 `start.ps1` 启动。
 
-## 两个版本，装一个就够
+EveryMatch is a free Windows desktop console: one sentence becomes a multi-agent task plan.  
+It drafts the steps first and runs them only after you confirm.  
+Download: https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.3-windows (`EveryMatch_Setup_v1.4.3-droot.exe`).  
+It needs Windows 10 or 11 and a D: drive. The program installs to `D:\EveryMatch\app`; data stays in `D:\EveryMatch\data`.  
+The installer is unsigned, so Windows may show an unknown publisher.  
+The software is free. Any model cost is paid on your own accounts.
+
+## 下载
+
+**推荐：Windows 安装版**（2026-11-30 发布）
+
+- 发布页：<https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.3-windows>
+- 安装包文件名：`EveryMatch_Setup_v1.4.3-droot.exe`（[直接下载](https://github.com/puhuiai/everymatch/releases/download/everymatch-1.4.3-windows/EveryMatch_Setup_v1.4.3-droot.exe)）
+- 短说明：随该 Release 的 `EveryMatch_1.4.3_windows_manual.md` / `.html`，仓库内见 [docs/everymatch-1.4.3-windows-manual.md](docs/everymatch-1.4.3-windows-manual.md)
+
+需要 Windows 10 或 11，并且要有 D: 盘。双击安装后，程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。安装包未签名，Windows 可能提示未知发布者，核对来源后选择「仍要运行」。软件免费。默认先生成方案，确认后才执行。调用云端模型的费用由你自己的账号承担。
+
+SHA-256：`209a8443b0fac99c82eb8cf1657630fc036d61557f37ac449066671480f4e19e`（与该 Release 的 `SHA256SUMS-windows.txt` 一致）
+
+```powershell
+Get-FileHash .\EveryMatch_Setup_v1.4.3-droot.exe -Algorithm SHA256
+```
+
+### Python / extract editions still available
+
+- [独立版](https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.3)：`EveryMatch_1.4.3_standalone.zip`
+- [合并版（含普惠 AI V3.0）](https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.3-puhui-v3.0)：`EveryMatch_1.4.3_puhui_ai_v3.0_merged.zip`
+
+解压版需要 Python 3.10+。两个包默认都用 8090 端口，不要同时启动；要同时开就给其中一个设 `EVERYMATCH_PORT`。
 
 | 版本 | 里面有什么 | 适合谁 |
 |---|---|---|
-| **EveryMatch 1.4.3 独立版** | 只有总控台：拆解、选 Agent、执行、独立验收 | 需求本来就说得很清楚的人 |
-| **EveryMatch 1.4.3 × 普惠 AI V3.0 合并版** | 独立版 + 普惠 AI 任务包层：一句话先补全成带目标/步骤/验收/预案的任务包，再执行 | 经常"一句话说不全"、要验收有条款可对的人 |
+| **Windows 安装版** | 总控台安装包。默认先出方案，确认后再执行 | 想直接装上就用的人 |
+| **独立版（解压）** | 只有总控台：拆解、选 Agent、执行、独立验收 | 需求本来就说得很清楚、又要自己跑 Python 的人 |
+| **合并版（解压）** | 独立版 + 普惠 AI 任务包层：一句话先补全成带目标/步骤/验收/预案的任务包，再执行 | 经常「一句话说不全」、要验收有条款可对的人 |
 
-两个版本默认都用 8090 端口，不要同时启动；要同时开就给其中一个设 `EVERYMATCH_PORT`。
+## 安装版怎么用
+
+1. 确认是 Windows 10 或 11，并且有 D: 盘。
+2. 下载 `EveryMatch_Setup_v1.4.3-droot.exe`，双击安装。程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。
+3. 安装包尚未代码签名。Windows 可能提示「未知发布者」，选择「仍要运行」。
+4. 从桌面或开始菜单打开「EveryMatch（D盘）」。
+5. 在输入框说明任务，先点「生成方案」看步骤，确认后再执行。执行前会确认费用和工作目录。
+6. 卸载只删除程序目录，不会迁移或删除你原来在 C 盘的旧数据。
 
 ## 核心功能
 
@@ -34,16 +70,17 @@ EveryMatch：按能力匹配 Agent 与模型 → 受控执行 → 产物落盘
 独立验收：读验收条款 + 产物正文与哈希 → 通过 / 打回
 ```
 
-支持的本机执行适配器：Hermes、Codex、Claude Code、OpenClaw、Local Ollama，以及"人工交接"（只出 HANDOFF.md 不执行）。
+支持的本机执行适配器：Hermes、Codex、Claude Code、OpenClaw、Local Ollama，以及「人工交接」（只出 HANDOFF.md 不执行）。
 
-## 操作使用说明书
+安装版默认先生成方案，确认后才执行。解压版若要先看方案，在「更多选项」里关掉「发送后自动执行任务」。
 
-完整说明书（功能介绍 + 界面导览 + 五步上手 + 实战场景 + 环境要求 + 费用与安全 + 常见问题）在两个 Release 的 Assets 里，也可以直接看仓库内 HTML：
+## 说明书
 
-- [EveryMatch 1.4.3 独立版说明书](docs/everymatch-1.4.3-manual.html)
-- [合并版说明书](docs/everymatch-1.4.3-puhui-ai-v3.0-manual.html)
+- [Windows 安装版短说明](docs/everymatch-1.4.3-windows-manual.md)（正文与 2026-11-30 Release 附件一致）
+- [独立版说明书](docs/everymatch-1.4.3-manual.html)（2026-11-28 解压版）
+- [合并版说明书](docs/everymatch-1.4.3-puhui-ai-v3.0-manual.html)（2026-11-28 解压版）
 
-### 三步上手
+### 解压版三步
 
 ```powershell
 # 1. 解压后装依赖（Python 3.10+）
@@ -56,28 +93,23 @@ python -m pip install -r requirements.txt
 http://127.0.0.1:8090/orchestrator
 ```
 
-然后在中间输入框写清楚你要的结果，选一个优化目标，点"发送并执行"。想先看方案再跑，在"更多选项"里关掉"发送后自动执行任务"。
+## 数据在哪
 
-### 数据在哪 · 怎么彻底删干净
+安装版：程序 `D:\EveryMatch\app`，数据 `D:\EveryMatch\data`。卸载只删程序目录，不动你原来在 C 盘的旧数据。
 
-全部在解压目录：`data\`（数据库、附件、普惠模板）与 `missions\`（每个任务的工作区与产物）。停掉进程、删除整个目录即彻底清理，不写注册表、不写系统盘其它位置。
-
-## 下载与校验
-
-每个版本一个 Release，Assets 里是包本体 + 说明书，附 `SHA256SUMS.txt`。
-
-```powershell
-Get-FileHash .\EveryMatch_1.4.3_standalone.zip -Algorithm SHA256
-# 与 SHA256SUMS.txt 中的值逐字符比对
-```
-
-GitHub 上的资产名用 ASCII，与包内目录名的对应关系写在各自 Release 说明里；字节与本地一致，哈希可直接比对。
+解压版：全部在解压目录的 `data\`（数据库、附件、普惠模板）与 `missions\`（每个任务的工作区与产物）。停掉进程、删除该目录即清理，不写注册表。
 
 ## 常见问题
 
-**双击 start.cmd 一闪而过？** 没装 Python 或没勾 PATH，`python --version` 会报"不是内部或外部命令"。
+**提示未知发布者？** 安装包未签名。核对文件来自上面的 Release 后，选择「仍要运行」。
 
-**端口被占用？** `$env:EVERYMATCH_PORT = 8091` 再启动。
+**没有 D: 盘？** 安装版需要 D: 盘。没有的话用上面的 Python / 解压版。
+
+**会不会一打开就自动跑任务？** 安装版默认先生成方案，确认后才执行。费用记在你自己的模型账号上，软件本身不收费。
+
+**双击 start.cmd 一闪而过？** 这是解压版。没装 Python 或没勾 PATH 时，`python --version` 会报「不是内部或外部命令」。
+
+**端口被占用？** 解压版可 `$env:EVERYMATCH_PORT = 8091` 再启动。
 
 **左侧 Agent 显示不可用？** `online` 才是进程活着，`installed` 只是装了没连上；先在命令行手动跑一次那个 Agent 确认登录有效。
 
@@ -89,11 +121,13 @@ GitHub 上的资产名用 ASCII，与包内目录名的对应关系写在各自 
 
 **会不会偷偷上传我的文件？** 不会。除了你自己配置的 Agent 发起的调用，程序不往外发数据；默认连局域网都不对其它机器开放。
 
-**开源吗？** 不开源，只分发可运行包。禁止反编译后二次分发。
+**开源吗？** 不开源，只分发可运行包。允许与禁止的范围以 [LICENSE](LICENSE) 为准。
 
 ## 反馈
 
-开 Issue 时请带上三样：构建标识（BUILD_ID）、出错那一步的截图或文字、本机 Python 版本。
+用仓库里的反馈模板开 Issue，写上产品版本、Windows 版本和复现步骤。解压版请再附构建标识与本机 Python 版本。
 
 - 构建标识：独立版 `B-20261128-audit1`，合并版 `C-20261128-audit1`（`/api/stats` 可回读）
 - 出厂用例：独立版 41/41；合并版 50/50，另继承普惠内核 41/41、提示词生成器 34/34
+
+安全问题不要发公开 Issue。按 [SECURITY.md](SECURITY.md) 使用 GitHub 私人漏洞报告；若未开启，通过 <https://puhuiai.com.cn> 联系。

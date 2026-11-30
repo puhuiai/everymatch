@@ -41,6 +41,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <h1>EveryMatch 1.4.3 × 普惠 AI V3.0 合并版</h1>
 <p class="sub">功能介绍与使用说明书</p>
 <div class="lead">合并版把两件事接成了一条线：普惠 AI 先把你的大白话补成一份带目标、步骤、边界和验收标准的任务包；EveryMatch 再按能力挑 Agent 和模型去执行；最后由独立 Agent 对着验收条款读产物正文和哈希，判定通过还是打回。</div>
+<div class="note">2026-11-30 起，推荐安装方式是 Windows 安装包 <code>EveryMatch_Setup_v1.4.3-droot.exe</code>（需 Windows 10/11 和 D: 盘；程序在 <code>D:\EveryMatch\app</code>，数据在 <code>D:\EveryMatch\data</code>；未签名，系统可能提示未知发布者；默认先生成方案，确认后再执行）。本页仍是 2026-11-28 Python / 解压版的说明书。安装版短说明见 <a href="everymatch-1.4.3-windows-manual.md">everymatch-1.4.3-windows-manual.md</a>，也附在 <a href="https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.3-windows">Windows 安装版 Release</a>。</div>
 <table class="meta">
 <tr><td>产品版本</td><td>普惠 AI 3.0.0（内核 fanrenge 1.3.2）＋ EveryMatch 1.4.3（总控 0.4.3）</td></tr>
 <tr><td>构建标识</td><td>C-20261128-audit1</td></tr>
@@ -77,6 +78,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <table class="data"><thead><tr><th>区域</th><th>里面有什么</th><th>你能做什么</th></tr></thead><tbody><tr><td>左栏 · 智能体</td><td>状态、擅长能力、当前优先模型</td><td>添加智能体、切换模型</td></tr><tr><td>中栏 · 对话任务</td><td>输入框、附件、@ 智能体、优化目标、更多选项</td><td>一句话描述任务并发起执行</td></tr><tr><td>右栏 · 任务记录</td><td>历史任务与搜索</td><td>恢复当时的分工与结果、批量删除</td></tr></tbody></table>
 <p>在总控台发任务时，中栏会多出一段普惠补全摘要：补全轮数、规范覆盖情况、任务包要点。看到“待确认（needs_confirmation）”就是普惠替你用了保守默认值，觉得不对直接在同一句里补一句就行。</p>
 <h2 id="s4">四、使用说明书（照做即可）</h2>
+<p>下面是 Python / 解压版的步骤。安装版不要走 pip 和 start.ps1，按 <a href="everymatch-1.4.3-windows-manual.md">Windows 安装版说明</a> 操作。</p>
 <p>第 0 步 · 准备环境（只做一次）</p>
 <pre><code>1) 安装 Python 3.10 或更高版本（安装时勾选 Add Python to PATH）
 2) 在解压目录执行：python -m pip install -r requirements.txt</code></pre>
@@ -105,6 +107,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <ul><li>把 8 个以内的 PDF/Word 一起加入附件，任务写：整理成一页要点并标注出处页码。</li><li>产物路径在结果里给出，落在本机 missions 目录。</li></ul>
 <h2 id="s6">六、环境要求与数据位置</h2>
 <table class="data"><thead><tr><th>项目</th><th>要求</th></tr></thead><tbody><tr><td>操作系统</td><td>Windows 10 / 11（其他系统未验证）</td></tr><tr><td>Python</td><td>3.10 及以上，python 命令可用</td></tr><tr><td>依赖</td><td>见 requirements.txt（fastapi / uvicorn / requests）</td></tr><tr><td>端口</td><td>默认 8090；普惠 AI 独立版默认 8899，同时运行要错开</td></tr><tr><td>网络</td><td>可选，取决于你配置的 Agent</td></tr></tbody></table>
+<p>安装版的程序在 <code>D:\EveryMatch\app</code>，数据在 <code>D:\EveryMatch\data</code>。下表是解压版的位置，都在解压目录里：</p>
 <table class="data"><thead><tr><th>路径</th><th>放什么</th></tr></thead><tbody><tr><td>data\everymatch.db</td><td>模型库、技能库、智能体配置、价格与实测</td></tr><tr><td>data\orchestrator.db</td><td>对话、任务、步骤、事件、执行记录</td></tr><tr><td>data\puhui\</td><td>普惠 AI 的模板、经验与生成物</td></tr><tr><td>data\uploads\</td><td>上传的附件</td></tr><tr><td>missions\</td><td>每个任务的隔离工作区与产物</td></tr></tbody></table>
 <p>备份 = 复制整个解压目录。迁移 = 复制目录 + 重装依赖 + 重新登录本机 Agent。</p>
 <h2 id="s7">七、费用、隐私与安全</h2>
@@ -144,7 +147,7 @@ python tests_fanrenge\test_pack_draft.py                      # 14 条通过</co
 <p>Q6 我不想让普惠层介入？</p>
 <p>设 EVERYMATCH_PUHUI_ENABLED=0 启动，就是独立版行为。</p>
 <p>Q7 数据在哪？怎么删干净？</p>
-<p>都在解压目录的 data\ 与 missions\。停进程 → 删目录即彻底清理，不写注册表。</p>
+<p>解压版都在解压目录的 data\ 与 missions\。停进程 → 删目录即彻底清理，不写注册表。安装版的数据在 D:\EveryMatch\data；卸载只删除程序目录，不会迁移或删除你原来在 C 盘的旧数据。</p>
 <p>Q8 能给多人同时用吗？</p>
 <p>本版是本机单用户。多人用需要另做鉴权、配额、审计与密钥托管，不在本版承诺范围内。</p>
 <h2 id="s11">十一、版本与支持</h2>

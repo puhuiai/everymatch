@@ -41,6 +41,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <h1>EveryMatch 1.4.3 独立版</h1>
 <p class="sub">功能介绍与使用说明书</p>
 <div class="lead">EveryMatch 是一个跑在你自己电脑上的多智能体任务总控台。你用一句大白话描述要做的事，它把任务拆成步骤，按能力挑合适的 Agent 和模型去干，干完检查产物，再让另一个 Agent 独立验收，最后给你一份能看懂的结果。</div>
+<div class="note">2026-11-30 起，推荐安装方式是 Windows 安装包 <code>EveryMatch_Setup_v1.4.3-droot.exe</code>（需 Windows 10/11 和 D: 盘；程序在 <code>D:\EveryMatch\app</code>，数据在 <code>D:\EveryMatch\data</code>；未签名，系统可能提示未知发布者；默认先生成方案，确认后再执行）。本页仍是 2026-11-28 Python / 解压版的说明书。安装版短说明见 <a href="everymatch-1.4.3-windows-manual.md">everymatch-1.4.3-windows-manual.md</a>，也附在 <a href="https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.3-windows">Windows 安装版 Release</a>。</div>
 <table class="meta">
 <tr><td>产品版本</td><td>1.4.3（内置总控 orchestrator 0.4.3）</td></tr>
 <tr><td>构建标识</td><td>B-20261128-audit1</td></tr>
@@ -74,6 +75,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <table class="data"><thead><tr><th>地址</th><th>是什么</th></tr></thead><tbody><tr><td>http://127.0.0.1:8090/</td><td>产品首页（介绍 + 入口）</td></tr><tr><td>http://127.0.0.1:8090/orchestrator</td><td>总控台，日常就用这一页</td></tr><tr><td>http://127.0.0.1:8090/help</td><td>这一份功能介绍与使用说明（网页版）</td></tr></tbody></table>
 <p>执行期间底部状态栏每秒刷新“已运行时间”和当前 Agent/步骤，页面本身按 750 毫秒刷新任务状态。</p>
 <h2 id="s4">四、使用说明书（照做即可）</h2>
+<p>下面是 Python / 解压版的步骤。安装版不要走 pip 和 start.ps1，按 <a href="everymatch-1.4.3-windows-manual.md">Windows 安装版说明</a> 操作。</p>
 <p>第 0 步 · 准备环境（只做一次）</p>
 <pre><code>1) 安装 Python 3.10 或更高版本（安装时勾选 Add Python to PATH）
 2) 在解压出来的目录里打开命令提示符，执行：
@@ -105,7 +107,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <ul><li>把 8 个以内的 PDF/Word 一起拖进“＋ 文件”，任务写：把这几份资料整理成一页要点，标注出处页码。</li><li>产物会落在本机 missions 目录，路径在结果里给出。</li></ul>
 <h2 id="s6">六、环境要求与数据位置</h2>
 <table class="data"><thead><tr><th>项目</th><th>要求</th></tr></thead><tbody><tr><td>操作系统</td><td>Windows 10 / 11（其他系统未验证）</td></tr><tr><td>Python</td><td>3.10 及以上，且 python 命令可用</td></tr><tr><td>依赖</td><td>fastapi 0.103.2、uvicorn 0.22.0、requests 2.31 以上（见 requirements.txt）</td></tr><tr><td>磁盘</td><td>约 100 MB（不含任务产物与附件）</td></tr><tr><td>网络</td><td>可选。只有你配置的 Agent 需要联网时才用得到</td></tr></tbody></table>
-<p>数据都在解压目录里，不写系统盘其他位置：</p>
+<p>安装版的程序在 <code>D:\EveryMatch\app</code>，数据在 <code>D:\EveryMatch\data</code>。下面是解压版：数据都在解压目录里，不写系统盘其他位置：</p>
 <table class="data"><thead><tr><th>路径</th><th>放什么</th></tr></thead><tbody><tr><td>data\everymatch.db</td><td>模型库、技能库、智能体配置、价格与实测数据</td></tr><tr><td>data\orchestrator.db</td><td>对话、任务、步骤、事件、执行记录</td></tr><tr><td>data\uploads\</td><td>你上传的附件</td></tr><tr><td>missions\</td><td>每个任务一个隔离工作区，产物（如 result.md）在这里</td></tr></tbody></table>
 <p>备份就一句：把整个解压目录复制走即可。想搬机器，复制目录 + 重装依赖 + 重新登录本机 Agent。</p>
 <h2 id="s7">七、费用、隐私与安全</h2>
@@ -134,7 +136,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <p>Q5 验收不通过怎么办？</p>
 <p>结果区会写不通过的原因（产物缺失、正文是占位、哈希对不上等）。改任务描述或换模型重跑那一步即可，已完成的步骤会复用。</p>
 <p>Q6 我的数据在哪？怎么彻底删干净？</p>
-<p>都在解压目录：data\ 与 missions\。彻底清理 = 停掉进程 → 删除整个目录。程序不写注册表、不写系统盘其他位置。</p>
+<p>解压版都在解压目录：data\ 与 missions\。彻底清理 = 停掉进程 → 删除整个目录。程序不写注册表、不写系统盘其他位置。安装版的数据在 D:\EveryMatch\data；卸载只删除程序目录，不会迁移或删除你原来在 C 盘的旧数据。</p>
 <p>Q7 能给同事一起用吗？</p>
 <p>本版定位是本机单用户。多个真人同时用需要另做鉴权、配额与并发，不属于这一版承诺。</p>
 <p>Q8 会不会偷偷把我的文件传上去？</p>
