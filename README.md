@@ -6,7 +6,7 @@
 
 EveryMatch is a free Windows desktop console: one sentence becomes a multi-agent task plan.  
 It drafts the steps first and runs them only after you confirm.  
-Download: https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.3-windows (`EveryMatch_Setup_v1.4.3-droot.exe`).  
+Download: https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.3-windows (`EveryMatch_Setup_v1.4.3-phase1.exe`).  
 It needs Windows 10 or 11 and a D: drive. The program installs to `D:\EveryMatch\app`; data stays in `D:\EveryMatch\data`.  
 The installer is unsigned, so Windows may show an unknown publisher.  
 The software is free. Any model cost is paid on your own accounts.
@@ -16,16 +16,18 @@ The software is free. Any model cost is paid on your own accounts.
 **推荐：Windows 安装版**（2026-11-30 发布）
 
 - 发布页：<https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.3-windows>
-- 安装包文件名：`EveryMatch_Setup_v1.4.3-droot.exe`（[直接下载](https://github.com/puhuiai/everymatch/releases/download/everymatch-1.4.3-windows/EveryMatch_Setup_v1.4.3-droot.exe)）
+- 推荐安装包：`EveryMatch_Setup_v1.4.3-phase1.exe`（[直接下载](https://github.com/puhuiai/everymatch/releases/download/everymatch-1.4.3-windows/EveryMatch_Setup_v1.4.3-phase1.exe)）
 - 短说明：随该 Release 的 `EveryMatch_1.4.3_windows_manual.md` / `.html`，仓库内见 [docs/everymatch-1.4.3-windows-manual.md](docs/everymatch-1.4.3-windows-manual.md)
 
-需要 Windows 10 或 11，并且要有 D: 盘。双击安装后，程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。安装包未签名，Windows 可能提示未知发布者，核对来源后选择「仍要运行」。软件免费。默认先生成方案，确认后才执行。调用云端模型的费用由你自己的账号承担。
+需要 Windows 10 或 11，并且要有 D: 盘。双击安装后，程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。安装包未签名，Windows 可能提示未知发布者：先点「更多信息」，再点「仍要运行」。软件免费。默认先生成方案，确认后才执行。调用云端模型的费用由你自己的账号承担。平台临时额度即将提供，现在还不能通过填写手机号或邮箱领取。
 
-SHA-256：`209a8443b0fac99c82eb8cf1657630fc036d61557f37ac449066671480f4e19e`（与该 Release 的 `SHA256SUMS-windows.txt` 一致）
+推荐包 SHA-256：`3aebffb01f52cb6e86a411588c8f9cfc78dbd8b9a9ef8343aeb384e7ffb61814`（与该 Release 的 `SHA256SUMS-phase1.txt` 一致，25,154,498 字节）
 
 ```powershell
-Get-FileHash .\EveryMatch_Setup_v1.4.3-droot.exe -Algorithm SHA256
+Get-FileHash .\EveryMatch_Setup_v1.4.3-phase1.exe -Algorithm SHA256
 ```
+
+同一发布页仍保留此前已发布的 `EveryMatch_Setup_v1.4.3-droot.exe`（SHA-256：`209a8443b0fac99c82eb8cf1657630fc036d61557f37ac449066671480f4e19e`，见 `SHA256SUMS-windows.txt`），没有删除或覆盖。
 
 ### Python / extract editions still available
 
@@ -43,8 +45,8 @@ Get-FileHash .\EveryMatch_Setup_v1.4.3-droot.exe -Algorithm SHA256
 ## 安装版怎么用
 
 1. 确认是 Windows 10 或 11，并且有 D: 盘。
-2. 下载 `EveryMatch_Setup_v1.4.3-droot.exe`，双击安装。程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。
-3. 安装包尚未代码签名。Windows 可能提示「未知发布者」，选择「仍要运行」。
+2. 下载 `EveryMatch_Setup_v1.4.3-phase1.exe`，双击安装。程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。
+3. 安装包尚未代码签名。Windows 可能提示「未知发布者」：先点「更多信息」，再点「仍要运行」。
 4. 从桌面或开始菜单打开「EveryMatch（D盘）」。
 5. 在输入框说明任务，先点「生成方案」看步骤，确认后再执行。执行前会确认费用和工作目录。
 6. 卸载只删除程序目录，不会迁移或删除你原来在 C 盘的旧数据。
