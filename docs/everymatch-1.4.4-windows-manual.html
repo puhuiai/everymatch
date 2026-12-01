@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>EveryMatch 功能介绍与使用说明</title>
+<style>
+  body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; max-width: 860px;
+         margin: 24px auto; padding: 0 24px 48px; color: #1a1a1a; line-height: 1.65; }
+  h1 { font-size: 26px; border-bottom: 1px solid #ccc; padding-bottom: 8px; }
+  h2 { font-size: 20px; margin-top: 28px; }
+  code, pre { font-family: Consolas, "Courier New", monospace; background: #f4f4f4; }
+  code { padding: 1px 4px; }
+  pre { padding: 12px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>EveryMatch 功能介绍与使用说明</h1>
+<p>EveryMatch 是本地多智能体任务总控台。产品名是 EveryMatch，内置总控智能体叫 Captain。Captain 负责拆解任务、选择智能体与模型、分派执行、核验产物并汇总结果。</p>
+<h2>启动与首次检查</h2>
+<ol>
+<li>打开 EveryMatch 桌面版。新的默认安装位置是 <code>D:\EveryMatch\app\</code>，桌面快捷方式为「EveryMatch（D盘）」，不会覆盖现用 C 盘安装的「EveryMatch」快捷方式。桌面版生成一次性本机会话，在随机本地端口启动服务，并默认打开总控台。</li>
+<li>首次打开会先选择运行路径：自己的 API 密钥、本机模型，或即将提供的平台临时额度。平台额度尚未开通，不能当作已经可用。选择之后，第一次入口是场景卡而不是空白输入框。高级智能体列表默认收起。就绪检查仍可手动打开，用于查看本机 Agent 是否已安装或登录。</li>
+<li>即使只有 Captain 可用，也可以正常生成方案和规划任务。外部 Agent 缺失不会锁死总控台。</li>
+<li>安装版程序默认在 <code>D:\EveryMatch\app\</code>，数据默认保存在 <code>D:\EveryMatch\data\</code>（数据库、任务、日志、<code>user_paths.json</code> 和运行产出）。源码运行仍默认使用仓库下的 <code>data\</code>。若本机没有 D 盘或默认位置不可用，必须另选一个非 C 盘目录，不会自动退回到 <code>%LOCALAPPDATA%</code> 或其它 C 盘路径。可用环境变量 <code>EVERYMATCH_DATA_DIR</code> 覆盖。本版本不会自动迁移旧的 <code>%LOCALAPPDATA%\EveryMatchData</code> 数据。</li>
+</ol>
+<h2>三条运行路径与密钥切换</h2>
+<ul>
+<li>自己的 API 密钥：在「运行设置」中填写服务商和密钥，可当页测试，再切换到这条路径。密钥只保存在本机数据目录，不会上传到 EveryMatch 服务器。由此产生的模型费用由你自己的账号承担。</li>
+<li>本机模型：使用已支持的 Ollama，以及产品内的 Local Qwen 8B（<code>qwen3-8b-40k:latest</code>）。软件会先做硬件和可跑性检查，并给出安装引导。不会把第三方模型打进安装包，请先自行确认模型许可证后再下载。</li>
+<li>平台临时额度：即将提供。现在还不能通过填写手机号或邮箱领取额度，也请不要把它当成已经就绪的默认方式。</li>
+</ul>
+<p>之后若觉得不够好用，可随时打开「运行设置」改填或更换自己的 API 密钥，并从本机模型切换过去，不必重装。</p>
+<h2>安装包提示「未知发布者」时</h2>
+<ol>
+<li>双击安装包后，若 Windows 显示「Windows 已保护你的电脑」或未知发布者提示，先点「更多信息」。</li>
+<li>再点「仍要运行」，即可继续安装。</li>
+<li>若文件仍被拦截，打开安装包的属性，勾选「解除锁定」后再运行。本安装包尚未代码签名，这是预期现象，不是安装失败。</li>
+</ol>
+<h2>总控台</h2>
+<ul>
+<li>左侧列出智能体、中文状态、中文能力标签和优先模型。</li>
+<li>中间用于描述任务、添加附件、@ 智能体和生成方案。</li>
+<li>右侧任务记录以任务原文为主标题，状态使用中文徽章。删除记录不会删除任务目录和产物。</li>
+<li>三栏宽度、收起状态会被记住；聊天支持“有新消息”提示、右键粘贴、附件选择和多选智能体。</li>
+</ul>
+<h2>方案 A：先生成方案，再确认执行</h2>
+<ol>
+<li>描述任务。需要换行时按 Shift+Enter。</li>
+<li>选择优化目标：均衡、成本最低、速度最快、效果优先或隐私优先。</li>
+<li>需要时填写预算、单步时限和工作目录。默认只允许 EveryMatch 任务目录；填写主目录或其他目录后提交方案，应用会弹出授权框，授权后即可使用该目录及其子目录。</li>
+<li>点击“生成方案”或按 Enter。默认只规划，不执行。</li>
+<li>检查步骤、负责智能体、模型、验收安排、预估费用和计费口径。</li>
+<li>点击“执行方案”；或在开始前点“发送并执行”。两条路径都会先显示应用内确认框，列出费用风险、工作目录、预算和预估口径。</li>
+<li>确认后才调用真实 Agent/API。取消则停留在方案。</li>
+</ol>
+<p>“更多选项”里的“发送后自动执行（仍须确认）”默认关闭。打开后发送任务仍会先显示同一个确认框，不会未经确认直接执行。</p>
+<p>计费口径：模型目录价来自 OpenRouter 参考价。DeepSeek 实测与官方账单按人民币峰谷和缓存价计算。7.2 只是美元与人民币的折算汇率，不是 DeepSeek 官方账单。</p>
+<h2>状态与验收</h2>
+<ul>
+<li><code>verification_unavailable</code> 在界面显示为“验收暂缺”：任务可能已完成，但本机没有可用的独立验收 Agent，因此没有给出验收结论。</li>
+<li>“验收暂缺”不等于执行失败，产物仍保留在本机任务目录。</li>
+<li>规划结果为零个步骤时不会显示“已验收”，也不能执行。新增任务会在后端守卫中保持非验收状态。</li>
+<li>已知状态均显示中文；未知状态显示“状态未知”，原始值只放在提示信息里。</li>
+</ul>
+<h2>帮助页</h2>
+<p>网页帮助入口是 <code>/help</code>。与本文档保持一致的部分包括：</p>
+<ul>
+<li>默认按钮为“生成方案”。</li>
+<li>Enter 只生成方案；Shift+Enter 换行；Ctrl+Enter 等同 Enter。</li>
+<li>需要直接执行时，点“发送并执行”或生成方案后点“执行方案”，都会先确认费用与工作目录。</li>
+<li>删除确认和执行确认使用应用内模态。</li>
+<li>验收暂缺说明位于 <code>/help#verification-unavailable</code>。</li>
+</ul>
+<h2>安全默认</h2>
+<ul>
+<li>桌面版默认生成一次性本机会话，不把空令牌当作对外默认。</li>
+<li>默认只监听回环地址，并使用随机端口。</li>
+<li>工作目录默认只允许 EveryMatch 任务目录，不再默认放开整个用户主目录。主目录或其他目录必须通过应用内授权框显式授权，授权记录保存在本机路径设置（<code>user_paths.json</code>）中。</li>
+<li>没有会话令牌时拒绝绑定到非回环地址。</li>
+<li>EveryMatch 不读取或展示本机固定配置文件中的 API Key、令牌或凭据内容。</li>
+</ul>
+<h2>故障排查</h2>
+<ul>
+<li>“未安装”：安装对应 CLI 或桌面程序，或在专用路径设置文件中登记程序位置。</li>
+<li>“未登录”：使用该 Agent 的官方命令完成登录。</li>
+<li>“缺依赖”：补齐该桌面 Agent 所需的 Windows UI Automation 依赖。</li>
+<li>“服务未启动”：启动 OpenClaw、Ollama 等本机服务并检查健康端口。</li>
+<li>模型库中存在某个模型，不代表本机 Agent 一定能调用；权限、认证和兼容性仍以真实执行结果为准。</li>
+</ul>
+</body>
+</html>
