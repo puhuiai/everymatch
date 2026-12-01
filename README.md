@@ -21,7 +21,7 @@ The software is free. Any model cost is paid on your own accounts.
 
 - 发布页：<https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.4-windows>
 - 推荐安装包：`EveryMatch_Setup_v1.4.4.exe`（[直接下载](https://github.com/puhuiai/everymatch/releases/download/everymatch-1.4.4-windows/EveryMatch_Setup_v1.4.4.exe)）
-- 短说明：随该 Release 的 `EveryMatch_1.4.4_windows_manual.html` / `.pdf`，仓库内见 [docs/everymatch-1.4.3-windows-manual.md](docs/everymatch-1.4.3-windows-manual.md)
+- 短说明：随该 Release 的 `EveryMatch_1.4.4_windows_manual.html` / `.pdf`，仓库内见 [docs/everymatch-1.4.4-windows-manual.html](docs/everymatch-1.4.4-windows-manual.html)
 
 需要 Windows 10 或 11，并且要有 D: 盘。双击安装后，程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。安装包未签名，Windows 可能提示未知发布者：先点「更多信息」，再点「仍要运行」。软件免费。默认先生成方案，确认后才执行。调用云端模型的费用由你自己的账号承担。平台临时额度即将提供，现在还不能通过填写手机号或邮箱领取。
 
