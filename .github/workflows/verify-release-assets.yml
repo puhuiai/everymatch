@@ -1,0 +1,56 @@
+name: Verify Release Assets
+
+# 目的：每次发版自动核对安装包的 SHA-256，防止上传的包与清单不符。
+# 只有真正核对通过才会显示绿色，核对失败会红，不做"假绿"。
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要校验的 Release tag（留空 = 取最新一条）"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify SHA-256 of release assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: t
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ github.event.inputs.tag }}"
+          if [ -z "$TAG" ] && [ "${{ github.event_name }}" = "release" ]; then
+            TAG="${{ github.event.release.tag_name }}"
+          fi
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release view --repo "${{ github.repository }}" --json tagName -q .tagName)
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "校验目标: $TAG"
+
+      - name: Download release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          gh release download "${{ steps.t.outputs.tag }}" \
+            --repo "${{ github.repository }}" --dir assets
+          ls -lh assets
+
+      - name: Verify SHA-256
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/verify_release_assets.py assets --tag "${{ steps.t.outputs.tag }}"
