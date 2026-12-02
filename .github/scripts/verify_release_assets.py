@@ -29,7 +29,7 @@ def sha256_file(path, chunk=1024 * 1024):
 
 
 def basename_any(p):
-    """同时兼容 / 和 \ 分隔的路径（manifest 里可能混有 Windows 绝对路径）。"""
+    r"""同时兼容 / 和 \ 分隔的路径（manifest 里可能混有 Windows 绝对路径）。"""
     return re.split(r"[\\/]", p.replace("\\", "/"))[-1].strip()
 
 
