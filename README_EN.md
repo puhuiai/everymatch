@@ -4,6 +4,10 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4)
 ![Price](https://img.shields.io/badge/price-free-2ea043)
 
+![EveryMatch UI](assets/ui-home.png)
+
+<sub>EveryMatch 1.4.5 running locally: 9 agents, 8 ready. Default path is plan first, then execute after you confirm cost and output folder.</sub>
+
 [简体中文](README.md) | **English**
 
 A free Windows desktop console that turns one sentence into a multi-agent task plan.
