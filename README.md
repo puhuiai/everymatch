@@ -6,6 +6,10 @@
 
 ![EveryMatch 社交预览](assets/social-preview.png)
 
+![EveryMatch 界面](assets/ui-home.png)
+
+<sub>EveryMatch 1.4.5 实际界面：9 个智能体，8 个已就绪；默认主路径是先「生成方案」，看清费用与工作目录再执行。</sub>
+
 一句话说清楚要什么，它把任务拆成步骤，按能力挑本机的 Agent 去干，干完再做独立验收。软件免费，跑在你自己的 Windows 电脑上。从 2026-11-30 起，请直接装 Windows 安装包，不必再解压后用 pip 和 `start.ps1` 启动。
 
 EveryMatch is a free Windows desktop console: one sentence becomes a multi-agent task plan.  
