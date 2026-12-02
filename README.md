@@ -1,5 +1,7 @@
 # EveryMatch · 多智能体任务总控台
 
+**简体中文** | [English](README_EN.md)
+
 [![Verify Release Assets](https://github.com/puhuiai/everymatch/actions/workflows/verify-release-assets.yml/badge.svg)](https://github.com/puhuiai/everymatch/actions/workflows/verify-release-assets.yml)
 
 ![EveryMatch 社交预览](assets/social-preview.png)
