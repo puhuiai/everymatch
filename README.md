@@ -88,7 +88,7 @@ EveryMatch：按能力匹配 Agent 与模型 → 受控执行 → 产物落盘
 
 ## 说明书
 
-- [Windows 安装版短说明](docs/everymatch-1.4.3-windows-manual.md)（正文与 2026-11-30 Release 附件一致）
+- [Windows 安装版说明书 1.4.5](docs/everymatch-1.4.5-windows-manual.html)（正文与该 Release 附件 `EveryMatch_1.4.5_windows_manual.html` 一致）
 - [独立版说明书](docs/everymatch-1.4.3-manual.html)（2026-11-28 解压版）
 - [合并版说明书](docs/everymatch-1.4.3-puhui-ai-v3.0-manual.html)（2026-11-28 解压版）
 
