@@ -1,5 +1,7 @@
 # EveryMatch · 多智能体任务总控台
 
+[![Verify Release Assets](https://github.com/puhuiai/everymatch/actions/workflows/verify-release-assets.yml/badge.svg)](https://github.com/puhuiai/everymatch/actions/workflows/verify-release-assets.yml)
+
 ![EveryMatch 社交预览](assets/social-preview.png)
 
 一句话说清楚要什么，它把任务拆成步骤，按能力挑本机的 Agent 去干，干完再做独立验收。软件免费，跑在你自己的 Windows 电脑上。从 2026-11-30 起，请直接装 Windows 安装包，不必再解压后用 pip 和 `start.ps1` 启动。
