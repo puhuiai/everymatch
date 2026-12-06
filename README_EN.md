@@ -6,7 +6,7 @@
 
 ![EveryMatch UI](assets/ui-home.png)
 
-<sub>EveryMatch 1.4.5 running locally: 9 agents, 8 ready. Default path is plan first, then execute after you confirm cost and output folder.</sub>
+<sub>EveryMatch 1.5.0 running locally: 9 agents, 8 ready. Default path is plan first, then execute after you confirm cost and output folder.</sub>
 
 [简体中文](README.md) | **English**
 
@@ -20,22 +20,25 @@ No cloud account of ours is involved. It runs on your machine, with your models.
 
 ## Download
 
-**Windows installer (recommended)** — [everymatch-1.4.5-windows](https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.5-windows)
+**Windows installer (recommended)** — [everymatch-1.5.0-windows](https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.5.0-windows)
 
-- Installer: [`EveryMatch_Setup_v1.4.5.exe`](https://github.com/puhuiai/everymatch/releases/download/everymatch-1.4.5-windows/EveryMatch_Setup_v1.4.5.exe) (25,706,977 bytes)
-- SHA-256: `76c5bc121fce230c403a4c2eb2cfe1be8767abfe384ed099f6b23abd3280244a`
+- Fast mirror (Shanghai): <https://puhuiai.com.cn/static/EveryMatch_Setup_v1.5.0.exe>
+
+- Installer: [`EveryMatch_Setup_v1.5.0.exe`](https://github.com/puhuiai/everymatch/releases/download/everymatch-1.5.0-windows/EveryMatch_Setup_v1.5.0.exe) (25,728,091 bytes)
+- SHA-256: `c23f19b2e589248cc2352935f26c04e0ff9dfe0ae841a0b8694ef0785330be93`
 - Verify on Windows:
 
 ```powershell
-Get-FileHash .\EveryMatch_Setup_v1.4.5.exe -Algorithm SHA256
+Get-FileHash .\EveryMatch_Setup_v1.5.0.exe -Algorithm SHA256
 ```
 
 > **Two things to know before installing**
 >
 > 1. The installer is **not code-signed**. Windows SmartScreen will say "unknown publisher".
 >    Click **More info → Run anyway**. The checksum above is how you confirm the file is intact.
-> 2. It requires a **D: drive**. The app goes to `D:\EveryMatch\app`, your data to `D:\EveryMatch\data`.
->    No D: drive? Use the portable Python editions instead.
+> 2. **No admin rights and no `D:` drive required.** It installs per-user into
+>    `%LOCALAPPDATA%\\Programs\\EveryMatch`. Data goes to `D:\\EveryMatch\\data` when a `D:` drive
+>    exists (existing installs keep their data), otherwise to `%LOCALAPPDATA%\\EveryMatchData`.
 
 ---
 
@@ -67,13 +70,13 @@ plus a manual "handoff" mode that only writes a `HANDOFF.md` and executes nothin
 
 ## Install
 
-1. Windows 10 or 11, with a `D:` drive available.
-2. Run `EveryMatch_Setup_v1.4.5.exe`. Program → `D:\EveryMatch\app`, data → `D:\EveryMatch\data`.
+1. Windows 10 or 11 (x64). No `D:` drive needed.
+2. Run `EveryMatch_Setup_v1.5.0.exe`. It installs to `%LOCALAPPDATA%\\Programs\\EveryMatch` — no UAC prompt.
 3. When SmartScreen warns: **More info → Run anyway**.
 4. Launch "EveryMatch" from the Start menu or desktop.
 5. Describe the task, click **Generate plan**, review the steps and the estimated cost, then execute.
 
-Uninstalling removes only the program directory. It does not touch older data you may have under `C:`.
+Uninstalling removes only the program directory. Your task data is left untouched.
 
 ### Portable (Python) editions
 
@@ -100,8 +103,8 @@ Both default to port 8090 — do not start them at the same time, or set `EVERYM
 **"Windows protected your PC" / unknown publisher.**
 The installer is unsigned. Verify the SHA-256 above, then choose **Run anyway**.
 
-**No D: drive.**
-The installer requires one. Use the portable Python editions instead.
+**No `D:` drive.**
+Fine — 1.5.0 installs per-user and keeps data in `%LOCALAPPDATA%\EveryMatchData` when no `D:` drive exists.
 
 **Does it start spending money the moment I open it?**
 No. The default flow generates a plan first, and you confirm cost and output folder before anything executes.
