@@ -8,13 +8,13 @@
 
 ![EveryMatch 界面](assets/ui-home.png)
 
-<sub>EveryMatch 1.4.6 实际界面：9 个智能体，8 个已就绪；默认主路径是先「生成方案」，看清费用与工作目录再执行。</sub>
+<sub>EveryMatch 1.5.0 实际界面：9 个智能体，8 个已就绪；默认主路径是先「生成方案」，看清费用与工作目录再执行。</sub>
 
 一句话说清楚要什么，它把任务拆成步骤，按能力挑本机的 Agent 去干，干完再做独立验收。软件免费，跑在你自己的 Windows 电脑上。从 2026-11-30 起，请直接装 Windows 安装包，不必再解压后用 pip 和 `start.ps1` 启动。
 
 EveryMatch is a free Windows desktop console: one sentence becomes a multi-agent task plan.  
 It drafts the steps first and runs them only after you confirm.  
-Download: https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.6-windows (`EveryMatch_Setup_v1.4.6.exe`).  
+Download: https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.5.0-windows (`EveryMatch_Setup_v1.5.0.exe`).  
 It needs Windows 10 or 11 and a D: drive. The program installs to `D:\EveryMatch\app`; data stays in `D:\EveryMatch\data`.  
 The installer is unsigned, so Windows may show an unknown publisher.  
 The software is free. Any model cost is paid on your own accounts.
@@ -24,6 +24,13 @@ The software is free. Any model cost is paid on your own accounts.
 - **它是什么**：Windows 桌面小工具。你写一句话，它拆成几步，交给你电脑上已装好的 AI 助手（Hermes / Codex / Claude Code / Ollama）去做，做完再让另一个助手核对结果。
 - **装之前要知道**：免费使用（非开源）；装到 `D:\EveryMatchpp`，需要 D 盘；安装包未签名，Windows 可能提示"未知发布者"，点"更多信息 → 仍要运行"。
 - **装完先做什么**：点"生成方案"，看清要花多少钱、在哪个目录干活，再点执行。
+
+### 1.5.0 更新要点（2026-12-06）
+
+- 改为按用户安装：`%LOCALAPPDATA%\Programs\EveryMatch`，**不需要管理员权限，也不再要求 D 盘**。
+- 数据位置：有 D 盘仍放 `D:\EveryMatch\data`（老数据不动）；没有 D 盘自动放 `%LOCALAPPDATA%\EveryMatchData`。
+- 版本号统一：程序内部版本、控制面板显示版本、发布版本均为 1.5.0；显示名统一为 `EveryMatch`。
+- 独立产品页：<https://puhuiai.com.cn/everymatch/>
 
 ### 1.4.6 更新要点（2026-12-04）
 
@@ -42,8 +49,8 @@ The software is free. Any model cost is paid on your own accounts.
 
 **推荐：Windows 安装版**（2026-11-30 发布）
 
-- 发布页：<https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.4.6-windows>
-- 推荐安装包：`EveryMatch_Setup_v1.4.6.exe`（[直接下载](https://github.com/puhuiai/everymatch/releases/download/everymatch-1.4.6-windows/EveryMatch_Setup_v1.4.6.exe)）
+- 发布页：<https://github.com/puhuiai/everymatch/releases/tag/everymatch-1.5.0-windows>
+- 推荐安装包：`EveryMatch_Setup_v1.5.0.exe`（[直接下载](https://github.com/puhuiai/everymatch/releases/download/everymatch-1.5.0-windows/EveryMatch_Setup_v1.5.0.exe)）
 - 短说明：随该 Release 的 `EveryMatch_1.4.5_windows_manual.html` / `.pdf`，仓库内见 [docs/everymatch-1.4.5-windows-manual.html](docs/everymatch-1.4.5-windows-manual.html)
 
 需要 Windows 10 或 11，并且要有 D: 盘。双击安装后，程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。安装包未签名，Windows 可能提示未知发布者：先点「更多信息」，再点「仍要运行」。软件免费。默认先生成方案，确认后才执行。调用云端模型的费用由你自己的账号承担。平台临时额度即将提供，现在还不能通过填写手机号或邮箱领取。
@@ -51,7 +58,7 @@ The software is free. Any model cost is paid on your own accounts.
 推荐包 SHA-256：`76c5bc121fce230c403a4c2eb2cfe1be8767abfe384ed099f6b23abd3280244a`（与该 Release 的 `SHA256SUMS-v145.txt` 一致，25,706,977 字节）
 
 ```powershell
-Get-FileHash .\EveryMatch_Setup_v1.4.6.exe -Algorithm SHA256
+Get-FileHash .\EveryMatch_Setup_v1.5.0.exe -Algorithm SHA256
 ```
 
 同一发布页仍保留此前已发布的 `EveryMatch_Setup_v1.4.3-droot.exe`（SHA-256：`209a8443b0fac99c82eb8cf1657630fc036d61557f37ac449066671480f4e19e`，见 `SHA256SUMS-windows.txt`），没有删除或覆盖。
@@ -72,7 +79,7 @@ Get-FileHash .\EveryMatch_Setup_v1.4.6.exe -Algorithm SHA256
 ## 安装版怎么用
 
 1. 确认是 Windows 10 或 11，并且有 D: 盘。
-2. 下载 `EveryMatch_Setup_v1.4.6.exe`，双击安装。程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。
+2. 下载 `EveryMatch_Setup_v1.5.0.exe`，双击安装。程序在 `D:\EveryMatch\app`，数据在 `D:\EveryMatch\data`。
 3. 安装包尚未代码签名。Windows 可能提示「未知发布者」：先点「更多信息」，再点「仍要运行」。
 4. 从桌面或开始菜单打开「EveryMatch（D盘）」。
 5. 在输入框说明任务，先点「生成方案」看步骤，确认后再执行。执行前会确认费用和工作目录。
