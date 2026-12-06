@@ -16,7 +16,10 @@ import os
 import re
 import sys
 
-MANIFEST_GLOB = re.compile(r"^SHA256SUMS.*\.txt$", re.I)
+MANIFEST_GLOB = re.compile(r"^SHA256SUMS(?:[-_.][A-Za-z0-9._-]*)?$", re.I)
+# 接受 SHA256SUMS / SHA256SUMS.txt / SHA256SUMS-1.5.0.sha256 等命名。
+# 旧正则 ^SHA256SUMS.*\.txt$ 只认带 .txt 的，Release 里上传无扩展名的 SHA256SUMS 时
+# 会被当成「未找到清单」而判失败（内容其实合规），造成假失败。
 LINE_RE = re.compile(r"^([0-9a-fA-F]{64})\s+[*]?\s*(.+?)\s*$")
 
 
